@@ -3,9 +3,8 @@ import { Mail, Github, Linkedin, Globe, Phone, MapPin } from "lucide-react";
 const ContactSection = () => {
   const socialLinks = [
     { icon: Mail, href: "mailto:thahzeenas@gmail.com", label: "Email" },
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Globe, href: "#", label: "Website" },
+    { icon: Github, href: "https://github.com/Thahzeen95", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/as-ath-thahzeen-272673196/", label: "LinkedIn" },
   ];
 
   return (

@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import profileImage from "@/assets/profile.jpeg";
 
 const HeroSection = () => {
   const roles = ["Python Developer", "Backend Engineer", "Data Enthusiast"];
   const [currentRole, setCurrentRole] = useState(0);
+  const [fade, setFade] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentRole((prev) => (prev + 1) % roles.length);
+      setFade(false);
+      setTimeout(() => {
+        setCurrentRole((prev) => (prev + 1) % roles.length);
+        setFade(true);
+      }, 300);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -52,7 +57,7 @@ const HeroSection = () => {
               Hello! I Am <span className="text-gradient">Kaleel As-Ath Thahzeen</span>
             </p>
             
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-3 sm:mb-4">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-6">
               A Developer who
               <br />
               <span className="text-foreground">Builds </span>
@@ -60,30 +65,41 @@ const HeroSection = () => {
                 <span className="text-gradient">solutions</span>
                 <span className="absolute -bottom-1 sm:-bottom-2 left-0 w-full h-0.5 sm:h-1 bg-gradient-primary rounded-full opacity-50" />
               </span>
-              <span className="text-foreground">...</span>
             </h1>
-            
-            <p className="text-muted-foreground text-xs sm:text-sm md:text-base mb-4 sm:mb-6">
-              Because if the code doesn't solve problems, what else can?
-            </p>
 
             <div className="mb-4 sm:mb-6">
               <h2 className="text-lg sm:text-xl md:text-2xl font-semibold mb-1 sm:mb-2">
                 I'm a{" "}
-                <span className="text-gradient inline-block min-w-[160px] sm:min-w-[200px] text-left">
+                <span 
+                  className={`text-gradient inline-block min-w-[160px] sm:min-w-[200px] text-left transition-opacity duration-300 ${
+                    fade ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
                   {roles[currentRole]}
                 </span>
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm">
-                Currently, a Junior Software Engineer at{" "}
+                Junior Software Engineer at{" "}
                 <span className="text-primary font-medium">Hashnate</span>
               </p>
             </div>
 
-            <p className="text-muted-foreground leading-relaxed text-xs sm:text-sm max-w-md mx-auto lg:mx-0">
+            <p className="text-muted-foreground leading-relaxed text-xs sm:text-sm max-w-md mx-auto lg:mx-0 mb-6">
               PCEP Certified Python Developer with expertise in Flask, FastAPI & Django. 
               Building efficient backend systems and data-driven solutions.
             </p>
+
+            {/* Resume Button */}
+            <div className="flex justify-center lg:justify-start">
+              <a 
+                href="/resume.pdf" 
+                download
+                className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              >
+                <Download className="w-4 h-4" />
+                Download Resume
+              </a>
+            </div>
           </div>
         </div>
       </div>

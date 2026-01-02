@@ -5,22 +5,22 @@ const AboutSection = () => {
     {
       icon: Briefcase,
       title: "1+ Year Experience",
-      description: "Building backend systems and web applications",
+      description: "Backend systems & web applications",
     },
     {
       icon: Code,
-      title: "Python Developer",
-      description: "Flask, FastAPI, Django specialist",
+      title: "Python Specialist",
+      description: "Flask, FastAPI & Django",
     },
     {
       icon: Award,
       title: "PCEP Certified",
-      description: "Python Institute Certified Entry-Level Programmer",
+      description: "Python Institute Certified",
     },
     {
       icon: GraduationCap,
       title: "BSc. Engineering",
-      description: "Electrical & Electronic Engineering from SEUSL",
+      description: "Electrical & Electronic Engineering",
     },
   ];
 
@@ -50,9 +50,9 @@ const AboutSection = () => {
           <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
             Passionate and results-driven Python Developer with over one year of hands-on 
             experience designing, developing, and optimizing backend systems and web applications. 
-            Skilled in Python frameworks like Flask, FastAPI, and Django, with strong database 
-            expertise in MySQL & BigQuery. Adept at problem-solving and delivering efficient, 
-            maintainable solutions aligned with business objectives.
+            Skilled in Flask, FastAPI, and Django, with strong database expertise in MySQL & BigQuery. 
+            Proficient in RESTful API development, Git version control, and collaborative development 
+            practices. Adept at problem-solving and delivering efficient, maintainable solutions.
           </p>
         </div>
       </div>

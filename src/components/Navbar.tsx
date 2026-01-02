@@ -51,12 +51,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        <a
-          href="#contact"
-          className="hidden md:inline-flex px-5 py-2 rounded-full border-gradient text-sm font-medium hover:bg-primary/10 transition-all"
-        >
-          Let's Talk
-        </a>
+
 
         {/* Mobile Menu Button */}
         <button
@@ -82,13 +77,6 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex justify-center px-5 py-2 rounded-full border-gradient text-sm font-medium hover:bg-primary/10 transition-all mt-2"
-            >
-              Let's Talk
-            </a>
           </div>
         </div>
       )}

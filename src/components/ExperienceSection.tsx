@@ -1,21 +1,23 @@
-import { ExternalLink } from "lucide-react";
+import { Briefcase, GraduationCap } from "lucide-react";
 
 const experiences = [
   {
     title: "Junior Software Engineer",
     company: "Hashnate",
+    location: "Trincomalee",
     period: "Sep 2024 – Present",
-    description: "Designed and developed LMS using Python and Django. Built ERP and CRM modules with Flask and MySQL. Implemented RESTful APIs with OAuth 2.0 and payment gateway integrations. Optimized MySQL queries reducing data retrieval time by 30%.",
-    tech: ["Python", "Django", "Flask", "MySQL", "OAuth 2.0", "REST APIs"],
-    icon: "💻",
+    description: "Designed and developed a Learning Management System (LMS) using Python and Django. Developed ERP and CRM modules using Flask and MySQL. Built RESTful APIs with OAuth 2.0 and payment gateway integrations. Optimized MySQL queries, reducing data retrieval time by 30%.",
+    tech: ["Python", "Django", "Flask", "MySQL", "OAuth 2.0", "REST APIs", "Git"],
+    Icon: Briefcase,
   },
   {
     title: "IT Lecturer",
     company: "International European Campus",
+    location: "Trincomalee",
     period: "Feb 2022 – Feb 2024",
     description: "Delivered lectures on Python, Java, and SQL, mentoring students on programming concepts and real-world applications. Designed and supervised web development projects using HTML, CSS, and JavaScript.",
     tech: ["Python", "Java", "SQL", "HTML", "CSS", "JavaScript"],
-    icon: "📚",
+    Icon: GraduationCap,
   },
 ];
 
@@ -42,9 +44,11 @@ const ExperienceSection = () => {
               
               <div className="relative z-10">
                 <div className="flex items-start gap-3 sm:gap-4 mb-3 sm:mb-4">
-                  <span className="text-2xl sm:text-3xl">{exp.icon}</span>
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <exp.Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                  </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-sm sm:text-base md:text-lg text-foreground truncate">
+                    <h3 className="font-semibold text-sm sm:text-base md:text-lg text-foreground">
                       {exp.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-primary">{exp.company}</p>
@@ -56,7 +60,7 @@ const ExperienceSection = () => {
                   {exp.description}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {exp.tech.map((tech) => (
                     <span
                       key={tech}
@@ -66,11 +70,6 @@ const ExperienceSection = () => {
                     </span>
                   ))}
                 </div>
-
-                <button className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground hover:text-primary transition-colors group/link">
-                  LEARN MORE
-                  <ExternalLink size={12} className="sm:w-3.5 sm:h-3.5 group-hover/link:translate-x-1 transition-transform" />
-                </button>
               </div>
             </div>
           ))}
